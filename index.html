@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Gift for Mom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;600&family=Great+Vibes&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #1a0f1a;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Halaman Sampul / Amplop */
+        #cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #2d1b2d 0%, #1a0f1a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: all 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+
+        .envelope-wrapper { cursor: pointer; text-align: center; }
+
+        /* Efek Kaca Transparan */
+        .glass {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 185, 0.15);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transform: scale(0.9) translateY(40px);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Galeri Foto Responsif Sejajar */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Styling Frame Foto */
+        .photo-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 95px; /* Tinggi disesuaikan biar pas di layar HP mana aja */
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #331a33;
+        }
+
+        @media (min-width: 640px) {
+            .photo-gallery { gap: 16px; }
+            .photo-card { padding: 10px; border-radius: 16px; }
+            .photo-card img { height: 160px; }
+        }
+
+        .caption {
+            margin-top: 6px;
+            font-size: 9px;
+            color: rgba(243, 229, 245, 0.7);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (min-width: 640px) {
+            .caption { font-size: 11px; }
+        }
+
+        .gold-text {
+            background: linear-gradient(to right, #f3e5f5, #e1bee7, #ce93d8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        body.is-opened { overflow-y: auto; }
+        .is-opened #cover { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+        .is-opened .glass { opacity: 1; transform: scale(1) translateY(0); }
+    </style>
+</head>
+<body class="py-6 px-4">
+
+    <div id="cover">
+        <div class="envelope-wrapper" onclick="openCard()">
+            <div class="text-[70px] md:text-[100px] floating">✉️</div>
+            <div class="mt-4 px-4">
+                <p class="text-pink-200/80 tracking-[0.3em] text-[9px] uppercase mb-2">Pesan Spesial Untuk</p>
+                <h2 class="font-serif text-2xl md:text-4xl text-white italic">Mamah Sayang</h2>
+                <p class="text-pink-200/40 text-[9px] mt-6 animate-pulse uppercase tracking-widest">Klik untuk membuka</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-xl w-full glass rounded-[28px] md:rounded-[40px] p-5 md:p-10 text-center relative mx-auto my-auto">
+        
+        <div class="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-pink-200/10 rounded-tl-[28px] md:rounded-tl-[40px]"></div>
+        <div class="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-pink-200/10 rounded-br-[28px] md:rounded-br-[40px]"></div>
+
+        <div class="photo-gallery">
+            <div class="photo-card">
+                <img src="img/mamah2.jpg" alt="Mamah 1">
+                <div class="caption">The Preparation ✨</div>
+            </div>
+
+            <div class="photo-card">
+                <img src="img/mamah1.png" alt="Mamah 2">
+                <div class="caption">Make a Wish 🎂</div>
+            </div>
+
+            <div class="photo-card">
+                <img src="img/mamah.jpg" alt="Mamah 3">
+                <div class="caption">Celebration ✨</div>
+            </div>
+        </div>
+
+        <h2 class="text-[8px] md:text-[10px] uppercase tracking-[0.4em] text-pink-200/60 mb-1">Barakallah Fii Umrik MAMAH</h2>
+        
+        <h1 class="font-serif text-xl md:text-4xl mb-3 gold-text italic tracking-wide leading-tight">
+            Happy milad ke 46 TAHUN <br><span class="text-white text-lg md:text-3xl">Mamahku Tersayang</span>
+        </h1>
+
+        <div class="w-10 h-[1px] bg-pink-200/20 mx-auto mb-4"></div>
+
+        <div class="space-y-3 text-pink-100/70 leading-relaxed font-light text-[11px] md:text-sm px-1 text-justify md:text-center">
+            <p>"Terima kasih telah menjadi cahaya paling terang dalam hidupku. 
+                <strong class="text-pink-200">TERIMAKASIH MENJADI IBU TERBAIK BUAT AKU DAN ADIK YA MAH.</strong>  
+                Semoga Allah SWT senantiasa memberikan kesehatan dan kebahagiaan di setiap langkah Mamah.
+            </p>
+            <p>
+                Doakan aku dalam mengejar mimpi-mimpi aku ya mah, sampai aku wisuda dan punya kerjaan tetap. 
+                Maaf ya mah aku belum bisa menjadi anak terbaik buat mamah.
+            </p>
+            <p class="font-semibold text-pink-200 text-xs md:text-sm text-center">AKU SAYANG SAMA MAMAH.</p>
+            
+            <p class="font-cursive text-3xl md:text-4xl text-pink-300 pt-1 text-center">I Love You, Mom</p>
+        </div>
+
+        <button onclick="triggerConfetti()" class="mt-6 bg-gradient-to-r from-pink-300 to-rose-400 text-purple-950 font-bold px-6 py-2.5 rounded-full shadow-lg active:scale-95 hover:scale-105 transition-all text-[9px] tracking-widest uppercase">
+            Peluk Mamah ✨
+        </button>
+    </div>
+
+    <script>
+        function openCard() {
+            document.body.classList.add('is-opened');
+            setTimeout(() => {
+                confetti({ particleCount: 80, spread: 50, origin: { y: 0.6 }, colors: ['#f48fb1', '#ce93d8'] });
+            }, 600);
+        }
+
+        function triggerConfetti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 25, spread: 360, ticks: 40, zIndex: 999 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 30 * (timeLeft / duration);
+                
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.4), y: Math.random() - 0.2 },
+                    colors: ['#ffc0cb', '#ce93d8', '#ffffff']
+                }));
+                
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.6, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#f48fb1', '#ce93d8', '#ba68c8']
+                }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
